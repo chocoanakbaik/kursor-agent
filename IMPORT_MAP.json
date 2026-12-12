@@ -967,6 +967,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "a4a48909358e4db195e91ea7766cfacc68fbc1af"
+    },
+    {
+      "path": "robots.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0218aa60bb16c0733a2673004c564ea3278ce20e"
+    },
+    {
+      "path": "sitemap.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13e2c3d64b440f3522b129b47804ccb51d27f3ad"
+    },
+    {
+      "path": "src/components/hero.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "343a912e994584052f54794c3c9b74adae514a10"
+    },
+    {
+      "path": "src/main.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0141a6526ca91bf79888d5790fba5bc1b1bee80e"
     }
   ]
 }
