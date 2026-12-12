@@ -1,4 +1,6 @@
-# Public identity pages are available to compliant search-engine crawlers.
+User-agent: Yeti
+Allow: /
+
 User-agent: *
 Allow: /
 
