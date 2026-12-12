@@ -157,4 +157,13 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false, true);
   });
+
+
+  if (!document.querySelector("script[data-tcs-donation-loader]")) {
+    const donationScript = document.createElement("script");
+    donationScript.src = "https://thechocostudios.bond/tcs-donation.js";
+    donationScript.defer = true;
+    donationScript.dataset.tcsDonationLoader = "true";
+    document.head.appendChild(donationScript);
+  }
 })();
