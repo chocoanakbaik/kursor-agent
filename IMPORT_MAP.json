@@ -895,6 +895,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "13e2c3d64b440f3522b129b47804ccb51d27f3ad"
+    },
+    {
+      "path": "public/tcs-analytics.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa9c72f305bf6b635aefbd067f0dae4b263fd65"
+    },
+    {
+      "path": "public/tcs-community-widget.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4b140df77465e36f81a32d79d260b61a29a2279"
+    },
+    {
+      "path": "public/tcs-home-redesign.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69b7aa271da7bff714c59428b2c427d80fdd57c3"
+    },
+    {
+      "path": "public/tcs-language.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b4fca0593ced878d9ce1c7f50eacbb912134e45"
     }
   ]
 }
