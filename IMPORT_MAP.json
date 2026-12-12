@@ -631,6 +631,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "1cfceaca95426006a9184e2aa6686f5c0dd235f3"
+    },
+    {
+      "path": "logos/kasirkita.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "454e5d23dfe2bc7fa249c592f9b909ab43e648d7"
+    },
+    {
+      "path": "logos/privacy-guardian.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a793444b8008dea197b0afa8c2189800e8eb4ed3"
+    },
+    {
+      "path": "logos/tcs-umkm-stock-sales-tracker.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35856ee5b9d31c768003b056682f95c22fcf50f4"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f785d593747186721bd27e7d030852e586ccabfe"
     }
   ]
 }
