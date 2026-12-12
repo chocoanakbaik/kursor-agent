@@ -42,7 +42,7 @@ Press **Buka browser**. Kursor Agent opens a visible Chromium window on the loca
 - Keeps pointer coordinates in CSS pixels relative to the browser viewport and clamps movement to the visible area.
 - Moves the pointer using a time-based trajectory, then performs real browser mouse down/up events.
 - Sends real wheel input at the pointer location and can scroll the nearest scroll container before clicking an off-screen target.
-- Supports pointer drag gestures. The same drag primitive can operate a page's selection surface or a resize handle when the target application exposes one.
+- Supports pointer drag gestures, nested edge auto-scroll during drag, and intersection or containment hit testing for a dragged selection area. A resize operation can drag an application's real resize handle.
 - Detects TCS sidebar panel changes, URL navigation, document changes, and new tabs, then reads the active page again.
 - Captures the current browser viewport as a screenshot.
 
@@ -60,6 +60,7 @@ The local API listens on 127.0.0.1:4174.
 - POST /api/target/click
 - POST /api/scroll
 - POST /api/drag
+- POST /api/select
 - POST /api/navigate
 
 The API binds to loopback only and accepts browser-console requests from localhost origins. It is not an internet-facing service.
