@@ -1,17 +1,21 @@
 {
-  "name": "the-choco-studios-official",
+  "name": "kursor-agent-tcs-official",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --host 127.0.0.1",
+    "agent": "node agent/server.js",
+    "agent:install": "playwright install chromium",
+    "agent:smoke": "node agent/smoke.js"
   },
   "dependencies": {
+    "@vercel/functions": "3.12.1",
     "gsap": "3.15.1",
     "lenis": "1.3.28",
-    "@vercel/functions": "3.12.1"
+    "playwright": "^1.57.0"
   },
   "devDependencies": {
     "vite": "^6.4.1"

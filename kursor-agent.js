@@ -2,7 +2,7 @@ const API = "http://127.0.0.1:4174";
 const $ = (selector) => document.querySelector(selector);
 const controls = [
   "#stop-session", "#move-pointer", "#click-coordinate", "#click-target",
-  "#scroll-down", "#scroll-up", "#refresh-state", "#capture-screen"
+  "#scroll-down", "#scroll-up", "#refresh-state", "#capture-screen", "#drag-pointer"
 ];
 
 function log(message, type = "info") {
@@ -163,6 +163,16 @@ $("#scroll-down").addEventListener("click", () => runAction(
 
 $("#scroll-up").addEventListener("click", () => runAction(
   "/api/scroll", { deltaY: -Math.abs(Number($("#scroll-delta").value) || 560) }, "Input wheel ke atas dikirim."
+));
+
+$("#drag-pointer").addEventListener("click", () => runAction(
+  "/api/drag",
+  {
+    from: { x: Number($("#drag-from-x").value), y: Number($("#drag-from-y").value) },
+    to: { x: Number($("#drag-to-x").value), y: Number($("#drag-to-y").value) },
+    autoScroll: true
+  },
+  "Drag pointer selesai."
 ));
 
 $("#refresh-state").addEventListener("click", async () => {

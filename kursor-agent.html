@@ -54,7 +54,16 @@
             <label>Scroll delta<input id="scroll-delta" type="number" value="560" step="40"></label>
           </div>
           <div class="button-row"><button id="click-target" class="primary" disabled>Klik elemen</button><button id="scroll-down" class="quiet" disabled>Scroll bawah</button><button id="scroll-up" class="quiet" disabled>Scroll atas</button></div>
-          <p class="hint">Target dicari berdasarkan peran dan nama aksesibel. Jika berada di luar viewport, agent menggulir kontainer terdekat sebelum mengeklik.</p>
+          <div class="divider"></div>
+          <p class="eyebrow">DRAG / RESIZE GESTURE</p>
+          <div class="form-grid">
+            <label>Mulai X<input id="drag-from-x" type="number" value="260"></label>
+            <label>Mulai Y<input id="drag-from-y" type="number" value="260"></label>
+            <label>Tujuan X<input id="drag-to-x" type="number" value="520"></label>
+            <label>Tujuan Y<input id="drag-to-y" type="number" value="420"></label>
+          </div>
+          <div class="button-row"><button id="drag-pointer" class="quiet" disabled>Jalankan drag</button></div>
+          <p class="hint">Drag mengirim mouse down, pergerakan pointer, dan mouse up. Hasil seleksi atau resize mengikuti aturan aplikasi yang sedang dikendalikan.</p>
         </section>
 
         <section class="targets-card">

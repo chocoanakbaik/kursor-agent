@@ -1,41 +1,81 @@
-# The Choco Studios — Official Website
+# Kursor Agent
 
-Repository for the official public website of **The Choco Studios (TCS)**.
+Kursor Agent is a local browser-interaction runtime built around a working copy of The Choco Studios official website. The website source is copied from the official repository's main branch; the original repository is not modified.
 
-## Public identity
-The Choco Studios is an independent, multisector creative studio founded, owned, and independently managed by **Hasby Prasetya Saprudin**. TCS is not a creator collective or marketplace. Its current strategic focus is open-source, applied technology, documentation, project stewardship, and structured collaboration.
+## Source website
 
-Sheeblink is an integrated handmade initiative within the TCS ecosystem that broadens its activities beyond technology while retaining its creative identity. **TCS LinkGuard** is the initial TCS project, formerly named Chocobot Guardian.
+- Source repository: TheChocoStudiosSub/The-Choco-Studios
+- Source branch: main
+- Source commit: 987e87658c2bc7239eeadcd3cfbf7d108f970763
+- Local copy: the root Vite website and its existing routes, assets, language files, and frontend behavior
 
-## Public sites
-- Official website: https://thechocostudios.bond/
-- Founder profile: https://thechocostudios.bond/about/hasby-prasetya-saprudin/
-- About The Choco Studios: https://thechocostudios.bond/about/the-choco-studios/
-- Sheeblink website: https://sheeblink.thechocostudios.bond/
-- Information site: https://information.thechocostudios.bond/
-- TCS Web Development: https://webdev.thechocostudios.bond/
-- TCS Insight: https://insight.thechocostudios.bond/
-- TCS Laundry: https://tcslaundry.thechocostudios.bond/
-- Contribution guide: https://thechocostudios.bond/bergabung/
-- Contact: thechocostudios@gmail.com
+The copy is intended as a real browser target for interaction development, not a static mockup. Its original sidebar, panel navigation, TCS Insight route, About pages, Karya page, and contribution page are retained.
 
-The historical catalog of 16 apps/kits is no longer the public portfolio. Apps may still be developed, but they are not the center of the current strategy.
+## Requirements
 
-## Stack
-- Vite
-- Semantic HTML, CSS, and vanilla JavaScript
-- Responsive layout; no runtime UI framework
+- Node.js 20 or newer
+- npm
+- Chromium installed through Playwright
 
-## Development
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-```
+## Run locally
 
-## Contribution governance
-Public contributions are accepted only for repositories explicitly marked open for contribution and follow their license, contribution guide, security requirements, and review process. Contribution does not grant ownership, employment, partnership, or release authority within TCS. Code licensing and TCS trademark protection are handled separately.
+    npm install
+    npm run agent:install
 
-## Project boundaries
-This repository contains the official TCS brand website. It is distinct from the TCS Information website and does not share its content-management surface.
+Start the TCS website in the first terminal:
+
+    npm run dev
+
+Start the browser-control API in a second terminal:
+
+    npm run agent
+
+Open the control console:
+
+    http://127.0.0.1:5173/kursor-agent.html
+
+Press **Buka browser**. Kursor Agent opens a visible Chromium window on the local TCS website. Pointer movement, mouse down/up, wheel input, and drag actions are sent through Playwright's browser input APIs. There is no CSS cursor overlay pretending to be a real pointer.
+
+## What the runtime does
+
+- Reads physical screen dimensions, browser viewport dimensions, device pixel ratio, document dimensions, scroll position, active panel, scroll containers, interactive elements, open pages, and frames.
+- Keeps pointer coordinates in CSS pixels relative to the browser viewport and clamps movement to the visible area.
+- Moves the pointer using a time-based trajectory, then performs real browser mouse down/up events.
+- Sends real wheel input at the pointer location and can scroll the nearest scroll container before clicking an off-screen target.
+- Supports pointer drag gestures. The same drag primitive can operate a page's selection surface or a resize handle when the target application exposes one.
+- Detects TCS sidebar panel changes, URL navigation, document changes, and new tabs, then reads the active page again.
+- Captures the current browser viewport as a screenshot.
+
+## API
+
+The local API listens on 127.0.0.1:4174.
+
+- GET /health
+- GET /api/state
+- GET /api/screenshot
+- POST /api/session/start
+- POST /api/session/stop
+- POST /api/cursor/move
+- POST /api/cursor/click
+- POST /api/target/click
+- POST /api/scroll
+- POST /api/drag
+- POST /api/navigate
+
+The API binds to loopback only and accepts browser-console requests from localhost origins. It is not an internet-facing service.
+
+## Validate
+
+Keep the Vite server running, then run:
+
+    npm run agent:smoke
+
+The smoke test opens the copied website in Chromium, uses the real sidebar links, checks the SPA panel transition, opens TCS Insight, visits the internal About and Karya routes, and exercises wheel input.
+
+Build the website and control console with:
+
+    npm run build
+
+## Scope
+
+This runtime controls a Chromium page. It does not claim to control the entire Windows desktop, Windows Explorer, other applications, or the global OS pointer. Those require an operating-system-level computer-use provider. The browser viewport and page coordinate model are deliberately kept separate from physical screen coordinates.
