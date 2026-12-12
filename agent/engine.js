@@ -70,14 +70,20 @@ export class BrowserAgent {
   async inspect() {
     const page = this.requirePage();
     const pageState = await page.evaluate(() => {
-      const textOf = (element) => (
-        element.getAttribute("aria-label") ||
-        element.getAttribute("title") ||
-        element.getAttribute("placeholder") ||
-        element.innerText ||
-        element.value ||
-        ""
-      ).replace(/\s+/g, " ").trim().slice(0, 140);
+      const textOf = (element) => {
+        const labelText = element.labels
+          ? [...element.labels].map((label) => label.innerText).join(" ")
+          : "";
+        return (
+          element.getAttribute("aria-label") ||
+          element.getAttribute("title") ||
+          labelText ||
+          element.getAttribute("placeholder") ||
+          element.innerText ||
+          element.value ||
+          ""
+        ).replace(/\s+/g, " ").trim().slice(0, 140);
+      };
       const rectOf = (element) => {
         const rect = element.getBoundingClientRect();
         return {
@@ -129,6 +135,8 @@ export class BrowserAgent {
             if (type === "checkbox") role = "checkbox";
             else if (type === "radio") role = "radio";
             else if (type === "search") role = "searchbox";
+            else if (type === "number") role = "spinbutton";
+            else if (type === "range") role = "slider";
             else if (["button", "submit", "reset", "image"].includes(type)) role = "button";
             else role = "textbox";
           } else role = tag;
@@ -186,10 +194,9 @@ export class BrowserAgent {
       const t = index / steps;
       const eased = t * t * (3 - 2 * t);
       const bend = Math.sin(Math.PI * t) * curve;
-      await page.mouse.move(
-        from.x + (target.x - from.x) * eased + normalX * bend,
-        from.y + (target.y - from.y) * eased + normalY * bend
-      );
+      const nextX = clamp(from.x + (target.x - from.x) * eased + normalX * bend, 0, viewport.width - 1);
+      const nextY = clamp(from.y + (target.y - from.y) * eased + normalY * bend, 0, viewport.height - 1);
+      await page.mouse.move(nextX, nextY);
       await sleep(duration / steps);
     }
     this.pointer = { x: Math.round(target.x), y: Math.round(target.y) };
@@ -386,12 +393,14 @@ export class BrowserAgent {
 
   async selectRectangle({ from, to, mode = "intersect", autoScroll = true } = {}) {
     if (!["intersect", "contain"].includes(mode)) throw new Error("Selection mode must be intersect or contain.");
-    await this.drag({ from, to, autoScroll });
+    const dragResult = await this.drag({ from, to, autoScroll });
+    const actualFrom = dragResult.from;
+    const actualTo = dragResult.to;
     const bounds = {
-      left: Math.min(Number(from.x), Number(to.x)),
-      top: Math.min(Number(from.y), Number(to.y)),
-      right: Math.max(Number(from.x), Number(to.x)),
-      bottom: Math.max(Number(from.y), Number(to.y))
+      left: Math.min(actualFrom.x, actualTo.x),
+      top: Math.min(actualFrom.y, actualTo.y),
+      right: Math.max(actualFrom.x, actualTo.x),
+      bottom: Math.max(actualFrom.y, actualTo.y)
     };
     const candidates = await this.requirePage().evaluate(({ bounds, mode }) => {
       const selector = "a[href],button,input,textarea,select,[role],img,article,section,li";
