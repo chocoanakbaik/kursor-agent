@@ -871,6 +871,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "63f08ac371456ec775617ed985b08bc19afd01af"
+    },
+    {
+      "path": "public/products/tcs-linkguard/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "654a58530e4ab27edf4dd4d74582b7c3e824cdc9"
+    },
+    {
+      "path": "public/robots.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0218aa60bb16c0733a2673004c564ea3278ce20e"
+    },
+    {
+      "path": "public/sheeblink-logo.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a0b8e1f9e0f581428f1ed601fe9bfee3c4efab6"
+    },
+    {
+      "path": "public/sitemap.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13e2c3d64b440f3522b129b47804ccb51d27f3ad"
     }
   ]
 }
