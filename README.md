@@ -13,6 +13,9 @@ Sheeblink is an integrated handmade initiative within the TCS ecosystem that bro
 - About The Choco Studios: https://thechocostudios.bond/about/the-choco-studios/
 - Sheeblink website: https://sheeblink.thechocostudios.bond/
 - Information site: https://information.thechocostudios.bond/
+- TCS Web Development: https://webdev.thechocostudios.bond/
+- TCS Insight: https://insight.thechocostudios.bond/
+- TCS Laundry: https://tcslaundry.thechocostudios.bond/
 - Contribution guide: https://thechocostudios.bond/bergabung/
 - Contact: thechocostudios@gmail.com
 
