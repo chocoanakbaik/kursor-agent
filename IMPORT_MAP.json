@@ -775,6 +775,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "36cc772323d8a2c57387a5ff834aacb0f29318fd"
+    },
+    {
+      "path": "public/fotoadmin/foto profil.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "454b6cbae63c6b0b79a9f34669b09b98887ae965"
+    },
+    {
+      "path": "public/google2b1bb63a6ed79711.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "870b6240a8d78fffbfaee7b594bf6f0b72afe774"
+    },
+    {
+      "path": "public/google7ed4536b0e2a0d04.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c518714a1f66c61491851276cf18e55da3dc892"
+    },
+    {
+      "path": "public/insight/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44b47ac9dda500124f3fe36c52f32068f0f51d1"
     }
   ]
 }
