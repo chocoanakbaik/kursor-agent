@@ -34,11 +34,11 @@ Open the control console:
 
     http://127.0.0.1:5173/kursor-agent.html
 
-Press **Buka browser**. Kursor Agent opens a visible Chromium window on the local TCS website. Pointer movement, mouse down/up, wheel input, and drag actions are sent through Playwright's browser input APIs. There is no CSS cursor overlay pretending to be a real pointer.
+Press **Buka browser**. Kursor Agent opens a visible, maximized Chromium window on the local TCS website and uses the host display's actual viewport rather than assuming a fixed 1440 × 900 layout. Pointer movement, mouse down/up, wheel input, and drag actions are sent through Playwright's browser input APIs. There is no CSS cursor overlay pretending to be a real pointer.
 
 ## What the runtime does
 
-- Reads physical screen dimensions, browser viewport dimensions, device pixel ratio, document dimensions, scroll position, active panel, scroll containers, interactive elements, open pages, and frames.
+- Reads browser-reported screen dimensions in CSS pixels, an approximate device-pixel estimate derived from DPR, browser viewport dimensions, device pixel ratio, document dimensions, scroll position, active panel, scroll containers, interactive elements, open pages, and frames.
 - Keeps pointer coordinates in CSS pixels relative to the browser viewport and clamps movement to the visible area.
 - Moves the pointer using a time-based trajectory, then performs real browser mouse down/up events.
 - Sends real wheel input at the pointer location and can scroll the nearest scroll container before clicking an off-screen target.
