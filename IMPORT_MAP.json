@@ -943,6 +943,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "45891f7bd6dcf62945a54be5d22dc688adf48793"
+    },
+    {
+      "path": "public/tcs-platform-telemetry.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "875ab2ab4760df0e67cdd5f288c1455e6bd5f390"
+    },
+    {
+      "path": "public/tcs-shell.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e5642547b2151a28b2b902517dd04851987e375"
+    },
+    {
+      "path": "public/tcs-site.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d09b19ab92a3ba53df5a656c3ef0d1c551a2ca4"
+    },
+    {
+      "path": "public/the-choco-studios-logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4a48909358e4db195e91ea7766cfacc68fbc1af"
     }
   ]
 }
