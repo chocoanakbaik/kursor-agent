@@ -607,6 +607,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "1a0b8e1f9e0f581428f1ed601fe9bfee3c4efab6"
+    },
+    {
+      "path": "logos/choco-ai-help-center.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f75e96aaba4af1a8ea7edb985751756aab59f615"
+    },
+    {
+      "path": "logos/choco-ai.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1d28306a2232552d5482fb47b9a7694b427665"
+    },
+    {
+      "path": "logos/chocobot-guardian.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b98701fb27b553e00438be3ccd855a457df63e79"
+    },
+    {
+      "path": "logos/chocoscan.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cfceaca95426006a9184e2aa6686f5c0dd235f3"
     }
   ]
 }
