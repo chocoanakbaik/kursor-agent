@@ -727,6 +727,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "a57fca21c888d71f47e87e95d0f1f7e3a71674de"
+    },
+    {
+      "path": "public/ecosystem/prism/prism-mark.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ccfe7c980e7a141ce0ef9b820d26def8266207c"
+    },
+    {
+      "path": "public/ecosystem/sheeblink/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df5c32cbdc1c69d14c227c03f8cdfc038f688e0c"
+    },
+    {
+      "path": "public/ecosystem/tcs/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee3c3445864646f34fa0a36f7bddfe12e75289b3"
+    },
+    {
+      "path": "public/ecosystem/vornika/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "236534e3021ea5ea9a311812f16c44c50bb76ea5"
     }
   ]
 }
