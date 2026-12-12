@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Vornika+-</title><desc id="desc">Prisma geometris dengan spektrum cahaya warna champagne.</desc>
+<defs></defs>
+<path d="M128 20 235 211H21L128 20Z" fill="none" stroke="#6E5836" stroke-width="7" stroke-linejoin="round"/>
+<path d="m128 20 0 191M21 211l107-91 107 91" fill="none" stroke="#6E5836" stroke-width="4" stroke-linejoin="round" opacity=".8"/>
+<path d="m128 20 42 75-42 25-42-25 42-75Z" fill="#6E5836" opacity=".8"/>
+<path d="m128 120 0 91 52-91-52-0Z" fill="#9A7B4F" opacity=".22"/>
+<path d="m128 120-52 91h52" fill="#EDE7DC" opacity=".2"/>
+<circle cx="128" cy="120" r="6" fill="#EDE7DC"/>
+</svg>

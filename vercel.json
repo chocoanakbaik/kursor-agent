@@ -1,0 +1,83 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://bicea.org https://static.nresystems.com https://cdn.storageimagedisplay.com https://cdn.show-sb.com https://cdn.show-creative1.com https://cdn.cloudpiko.com https://adsterra.com https://*.adsterra.com https://*.bicea.org https://*.nresystems.com https://*.storageimagedisplay.com https://*.show-sb.com https://*.show-creative1.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com https://afders.org https://pagead2.googlesyndication.com https://*.googlesyndication.com https://google.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://adsterra.com https://*.adsterra.com https://bicea.org https://*.bicea.org https://static.nresystems.com https://*.nresystems.com https://cdn.storageimagedisplay.com https://*.storageimagedisplay.com https://cdn.show-sb.com https://*.show-sb.com https://cdn.show-creative1.com https://*.show-creative1.com https://cdn.cloudpiko.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://google.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com; img-src 'self' data: https://ejidesign.thechocostudios.bond https://vornika.thechocostudios.bond https://www.jagoanhosting.com https://bicea.org https://static.nresystems.com https://cdn.storageimagedisplay.com https://cdn.show-sb.com https://cdn.show-creative1.com https://cdn.cloudpiko.com https://adsterra.com https://*.adsterra.com https://*.bicea.org https://*.nresystems.com https://*.storageimagedisplay.com https://*.show-sb.com https://*.show-creative1.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com https://afders.org https://pagead2.googlesyndication.com https://*.googlesyndication.com https://google.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com; font-src 'self' data: https://fonts.gstatic.com https://adsterra.com https://*.adsterra.com https://bicea.org https://*.bicea.org https://static.nresystems.com https://*.nresystems.com https://cdn.storageimagedisplay.com https://*.storageimagedisplay.com https://cdn.show-sb.com https://*.show-sb.com https://cdn.show-creative1.com https://*.show-creative1.com https://cdn.cloudpiko.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com; connect-src 'self' https://chocoai.thechocostudios.bond https://bicea.org https://static.nresystems.com https://cdn.storageimagedisplay.com https://cdn.show-sb.com https://cdn.show-creative1.com https://cdn.cloudpiko.com https://adsterra.com https://*.adsterra.com https://*.bicea.org https://*.nresystems.com https://*.storageimagedisplay.com https://*.show-sb.com https://*.show-creative1.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com https://afders.org https://jzatbvxpclwbkjflkyan.supabase.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://google.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com; upgrade-insecure-requests; frame-src https://bicea.org https://static.nresystems.com https://cdn.storageimagedisplay.com https://cdn.show-sb.com https://cdn.show-creative1.com https://cdn.cloudpiko.com https://adsterra.com https://*.adsterra.com https://*.bicea.org https://*.nresystems.com https://*.storageimagedisplay.com https://*.show-sb.com https://*.show-creative1.com https://*.cloudpiko.com https://cdn.holdbitter.com https://*.holdbitter.com https://afders.org https://pagead2.googlesyndication.com https://*.googlesyndication.com https://google.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "the-choco-studios-official.vercel.app"
+        }
+      ],
+      "destination": "https://thechocostudios.bond/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "the-choco-studios-officials.vercel.app"
+        }
+      ],
+      "destination": "https://thechocostudios.bond/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "the-choco-studios-official-lime.vercel.app"
+        }
+      ],
+      "destination": "https://thechocostudios.bond/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ecosystem/sheeblink",
+      "destination": "https://sheeblink.thechocostudios.bond/",
+      "permanent": true
+    },
+    {
+      "source": "/ecosystem/sheeblink/",
+      "destination": "https://sheeblink.thechocostudios.bond/",
+      "permanent": true
+    }
+  ],
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": "/:path*"
+  }
+}

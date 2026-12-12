@@ -1,0 +1,5 @@
+# Public identity pages are available to compliant search-engine crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://thechocostudios.bond/sitemap.xml
