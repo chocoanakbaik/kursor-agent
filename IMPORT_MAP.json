@@ -919,6 +919,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "5b4fca0593ced878d9ce1c7f50eacbb912134e45"
+    },
+    {
+      "path": "public/tcs-mascot-reference.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86d05c09d5bf78fe75765678c6f38f9f97fedd30"
+    },
+    {
+      "path": "public/tcs-mascot-walker.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "829e7288fe3b811ef3f1845636f6a46aa37ed3fc"
+    },
+    {
+      "path": "public/tcs-mascot-walker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0f2aed959adcba4af8f759d687032b128454a3e"
+    },
+    {
+      "path": "public/tcs-paper-treatment.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45891f7bd6dcf62945a54be5d22dc688adf48793"
     }
   ]
 }
