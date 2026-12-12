@@ -679,6 +679,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "11e39b607fad2ba82cc5d77362ed5c3ac43e374e"
+    },
+    {
+      "path": "public/assets/community/whatsapp-amerika-latin.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e961e34aaf8fadd6fe4e85a7d38780b71fadcce"
+    },
+    {
+      "path": "public/assets/community/whatsapp-arabia.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77371fffdf2a46a4c037bb794b21ed71cfb7381d"
+    },
+    {
+      "path": "public/assets/community/whatsapp-global.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b5206a21e64a49c4846b050c46fc0681ab4e8e2"
+    },
+    {
+      "path": "public/assets/community/whatsapp-officials.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d202185a5973bf50dfe2efcb7814598e8b51c03f"
     }
   ]
 }
