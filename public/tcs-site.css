@@ -1449,3 +1449,127 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* Keep the About TCS language switch clear of the mobile navigation button. */
 @media (max-width: 850px) { .about-language-switch { right: 68px; } }
+
+
+/* TCS ecosystem hub: parent studio and connected branches */
+#home > .ecosystem.section.view-panel {
+  justify-content: flex-start;
+  background: var(--paper-soft);
+}
+.ecosystem-editorial {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+  align-content: center;
+  gap: 20px clamp(26px, 4vw, 58px);
+  width: min(100%, 1120px);
+  margin: auto;
+}
+.ecosystem-heading { grid-column: 1; align-self: end; }
+.ecosystem-kicker, .ecosystem-type {
+  margin: 0 0 12px;
+  color: var(--brass);
+  font: 500 8px/1.5 var(--mono);
+  letter-spacing: .15em;
+}
+.ecosystem-heading h2 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(2.6rem, 4.6vw, 4.6rem)/.96 var(--display);
+  letter-spacing: -.035em;
+}
+.ecosystem-intro {
+  max-width: 430px;
+  margin: 17px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+.ecosystem-core {
+  grid-column: 1;
+  padding: 21px 22px;
+  border: 1px solid rgba(161, 79, 58, .32);
+  background: linear-gradient(145deg, rgba(161, 79, 58, .055), transparent 70%);
+}
+.ecosystem-core h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 500 clamp(1.6rem, 2.4vw, 2.2rem)/1.08 var(--display);
+}
+.ecosystem-core > p:not(.ecosystem-type) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.85;
+}
+.ecosystem-branches {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 12px;
+}
+.ecosystem-card {
+  min-width: 0;
+  padding: 18px 19px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.ecosystem-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(161, 79, 58, .48);
+  background: #fffefa;
+}
+.ecosystem-card h3 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font: 500 clamp(1.25rem, 1.7vw, 1.7rem)/1.1 var(--display);
+}
+.ecosystem-card > p:not(.ecosystem-type) {
+  min-height: 56px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+.ecosystem-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--accent);
+  font: 600 8px/1.4 var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.ecosystem-link:hover { color: var(--accent-dark); }
+.ecosystem-note {
+  grid-column: 1 / -1;
+  max-width: 900px;
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 9px;
+  line-height: 1.8;
+}
+@media (max-width: 1000px) {
+  .ecosystem-editorial { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); gap: 17px 25px; }
+  .ecosystem-card { padding: 15px; }
+}
+@media (max-width: 850px) {
+  .ecosystem-editorial { grid-template-columns: 1fr; align-content: start; gap: 18px; }
+  .ecosystem-heading, .ecosystem-core, .ecosystem-branches, .ecosystem-note { grid-column: 1; grid-row: auto; }
+  .ecosystem-heading h2 { max-width: 14ch; font-size: clamp(2.7rem, 8vw, 4rem); }
+  .ecosystem-intro { max-width: 640px; }
+  .ecosystem-core { padding: 18px; }
+  .ecosystem-card > p:not(.ecosystem-type) { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .ecosystem-branches { grid-template-columns: 1fr; }
+  .ecosystem-card { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-card { transition: none; }
+}
