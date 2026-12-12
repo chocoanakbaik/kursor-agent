@@ -1,0 +1,35 @@
+#tcs-mascot-wanderer{
+  position:fixed;
+  left:0;
+  bottom:max(2px,env(safe-area-inset-bottom));
+  width:clamp(86px,12vw,142px);
+  aspect-ratio:440/560;
+  z-index:18;
+  pointer-events:none;
+  user-select:none;
+  opacity:0;
+  transform:translate3d(12px,0,0);
+  transition:opacity .45s ease;
+  contain:layout style;
+  will-change:transform;
+}
+#tcs-mascot-wanderer.is-ready{opacity:.98}
+#tcs-mascot-wanderer .tcs-mascot-wanderer__art,
+#tcs-mascot-wanderer svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+#tcs-mascot-wanderer svg{
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.22));
+}
+@media(max-width:600px){
+  #tcs-mascot-wanderer{
+    width:clamp(78px,21vw,108px);
+    bottom:max(1px,env(safe-area-inset-bottom));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #tcs-mascot-wanderer{transition:none}
+}

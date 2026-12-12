@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Kursor Agent | Browser Control</title>
+  <link rel="icon" href="/the-choco-studios-logo.png" type="image/png">
+  <link rel="stylesheet" href="/kursor-agent.css">
+</head>
+<body>
+  <div class="console-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/the-choco-studios-logo.png" alt="The Choco Studios">
+        <span><strong>KURSOR AGENT</strong><small>Browser interaction workspace</small></span>
+      </a>
+      <div class="connection"><span id="connection-dot"></span><span id="connection-label">API belum terhubung</span></div>
+    </header>
+    <main class="workspace">
+      <section class="intro">
+        <p class="eyebrow">LIVE BROWSER CONTROL</p>
+        <h1>Kerjakan halaman, bukan hanya beranda.</h1>
+        <p>Kontrol Chromium yang berjalan sungguhan. Pointer, klik, navigasi, dan scroll dikirim sebagai input browser, lalu kondisi halaman dibaca ulang setelah setiap tindakan.</p>
+      </section>
+      <section class="session-card">
+        <div class="section-heading"><div><p class="eyebrow">SESSION</p><h2>Sesi browser</h2></div><span id="session-state" class="state-pill">Tidak aktif</span></div>
+        <label for="target-url">Alamat website</label>
+        <div class="url-row"><input id="target-url" type="url" value="http://127.0.0.1:5173/" spellcheck="false"><button id="start-session" class="primary">Buka browser</button><button id="stop-session" class="quiet" disabled>Tutup sesi</button></div>
+        <div class="metrics" id="metrics">
+          <div><span>Layar</span><strong>Belum dibaca</strong></div><div><span>Viewport</span><strong>Belum dibaca</strong></div>
+          <div><span>Dokumen</span><strong>Belum dibaca</strong></div><div><span>Posisi pointer</span><strong>Belum dibaca</strong></div>
+        </div>
+        <div class="page-meta"><span id="page-title">Belum ada halaman aktif</span><a id="page-url" href="#" target="_blank" rel="noreferrer">—</a></div>
+      </section>
+      <div class="columns">
+        <section class="control-card">
+          <div class="section-heading"><div><p class="eyebrow">INPUT</p><h2>Perintah pointer</h2></div></div>
+          <div class="form-grid">
+            <label>Koordinat X<input id="pointer-x" type="number" min="0" value="500"></label>
+            <label>Koordinat Y<input id="pointer-y" type="number" min="0" value="300"></label>
+          </div>
+          <div class="button-row"><button id="move-pointer" class="primary" disabled>Gerakkan pointer</button><button id="click-coordinate" class="quiet" disabled>Klik koordinat</button></div>
+          <div class="divider"></div>
+          <label for="target-name">Nama elemen atau teks</label>
+          <input id="target-name" type="text" placeholder="Contoh: Studio atau TCS Insight">
+          <div class="form-grid">
+            <label>Jenis elemen<select id="target-role"><option value="link">Link</option><option value="button">Button</option><option value="">Cari teks</option></select></label>
+            <label>Scroll delta<input id="scroll-delta" type="number" value="560" step="40"></label>
+          </div>
+          <div class="button-row"><button id="click-target" class="primary" disabled>Klik elemen</button><button id="scroll-down" class="quiet" disabled>Scroll bawah</button><button id="scroll-up" class="quiet" disabled>Scroll atas</button></div>
+          <div class="divider"></div>
+          <p class="eyebrow">DRAG / RESIZE GESTURE</p>
+          <div class="form-grid">
+            <label>Mulai X<input id="drag-from-x" type="number" value="260"></label>
+            <label>Mulai Y<input id="drag-from-y" type="number" value="260"></label>
+            <label>Tujuan X<input id="drag-to-x" type="number" value="520"></label>
+            <label>Tujuan Y<input id="drag-to-y" type="number" value="420"></label>
+          </div>
+          <div class="form-grid">
+            <label>Aturan area<select id="selection-mode"><option value="intersect">Objek bersinggungan</option><option value="contain">Objek sepenuhnya di dalam</option></select></label>
+            <label>&nbsp;<button id="select-area" class="quiet" disabled>Seleksi area</button></label>
+          </div>
+          <div class="button-row"><button id="drag-pointer" class="quiet" disabled>Jalankan drag</button></div>
+          <p class="hint">Drag mengirim mouse down, pergerakan pointer, dan mouse up. Seleksi area menghitung objek yang bersinggungan atau sepenuhnya berada di dalam area. Resize memakai drag pada handle asli aplikasi.</p>
+        </section>
+        <section class="targets-card">
+          <div class="section-heading"><div><p class="eyebrow">PAGE MAP</p><h2>Elemen halaman</h2></div><button id="refresh-state" class="quiet small" disabled>Perbarui</button></div>
+          <div id="target-list" class="target-list"><p class="empty">Mulai sesi browser untuk membaca elemen halaman.</p></div>
+        </section>
+      </div>
+      <div class="bottom-grid">
+        <section class="preview-card">
+          <div class="section-heading"><div><p class="eyebrow">CURRENT VIEW</p><h2>Tampilan browser</h2></div><button id="capture-screen" class="quiet small" disabled>Ambil gambar</button></div>
+          <img id="browser-screenshot" alt="Tangkapan layar halaman browser" hidden>
+          <p id="screenshot-empty" class="empty">Tangkapan layar muncul setelah sesi aktif.</p>
+        </section>
+        <section class="log-card">
+          <div class="section-heading"><div><p class="eyebrow">ACTION LOG</p><h2>Riwayat tindakan</h2></div><button id="clear-log" class="quiet small">Bersihkan</button></div>
+          <ol id="action-log"><li class="empty">Belum ada tindakan.</li></ol>
+        </section>
+      </div>
+      <footer>Runtime lokal · Chromium + Playwright · API hanya menerima koneksi dari localhost</footer>
+    </main>
+  </div>
+  <script type="module" src="/kursor-agent.js"></script>
+</body>
+</html>

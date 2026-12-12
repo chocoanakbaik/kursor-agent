@@ -1,0 +1,62 @@
+/* Karya page: editorial catalogue aligned with the TCS premium-paper system. */
+.karya-main{grid-column:2;grid-row:1;width:100%;height:100dvh;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);scrollbar-width:thin;scrollbar-color:#c9bba8 transparent}
+.karya-main::-webkit-scrollbar{width:7px}.karya-main::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:8px;background:#c9bba8;background-clip:padding-box}.karya-main::-webkit-scrollbar-track{background:transparent}
+.karya-main .wrap{width:min(1160px,calc(100% - clamp(42px,8vw,112px)));margin-inline:auto}
+.karya-topline{display:flex;min-height:42px;align-items:center;justify-content:flex-end;gap:20px;padding-top:12px;color:var(--muted);font:500 8px/1.5 var(--mono);letter-spacing:.14em}
+.karya-topline a{display:inline-flex;min-height:42px;align-items:center;gap:11px;color:var(--accent);letter-spacing:.06em;transition:color 180ms ease}
+.karya-topline a:hover{color:var(--ink)}
+.karya-main .hero{display:block;min-height:0;padding:clamp(58px,9vh,104px) 0 clamp(54px,7vh,84px)}
+.karya-main .hero>div:first-child{max-width:800px}
+.karya-main .hero h1{margin:19px 0 18px;color:var(--ink);font:500 clamp(3.9rem,6.6vw,6.1rem)/.91 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.karya-main .hero h1 em{color:var(--accent);font-style:italic}
+.karya-main .hero p{max-width:620px;margin:0;color:var(--muted);font-size:12px;line-height:2}
+.karya-main .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.karya-main .button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:13px;padding:0 14px;border:1px solid rgba(146,90,66,.44);background:rgba(255,250,241,.18);color:var(--accent);font:600 8px/1.3 var(--mono);letter-spacing:.07em;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,transform 180ms ease}
+.karya-main .button:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--accent);color:#fff9f1}
+.karya-main .button:focus-visible,.karya-main .nav a:focus-visible,.karya-main .filter:focus-visible,.karya-main .detail:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.karya-main .featured{border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(210px,.9fr);gap:28px;align-items:center;margin:0 0 clamp(52px,7vh,78px);padding:clamp(26px,3.5vw,40px);border:1px solid rgba(143,112,75,.27);background:linear-gradient(118deg,rgba(194,159,116,.16),transparent 63%),linear-gradient(145deg,rgba(255,250,240,.65),rgba(226,213,194,.4));box-shadow:0 15px 42px rgba(78,57,37,.045)}
+.karya-main .featured h2{margin:12px 0 10px;color:var(--ink);font:500 clamp(2.3rem,4vw,3.5rem)/.98 var(--display);letter-spacing:-.025em}
+.karya-main .featured p{max-width:620px;margin:0;color:var(--muted);font-size:11px;line-height:1.95}
+.karya-main .featured-cta{border-radius:14px;justify-self:end;display:flex;min-height:48px;align-items:center;gap:16px;padding:0 15px;border:1px solid rgba(146,90,66,.42);color:var(--accent);font:600 8px/1.5 var(--mono);letter-spacing:.06em;transition:background 180ms ease,color 180ms ease}
+.karya-main .featured-cta:hover{background:var(--accent);color:#fff9f1}
+.karya-main .catalog-head{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid rgba(130,100,73,.27)}
+.karya-main .catalog-head h2{margin:0;color:var(--ink);font:500 clamp(2.8rem,4.5vw,4rem)/.98 var(--display);letter-spacing:-.03em}
+.karya-main .catalog-head p{max-width:480px;margin:0;color:var(--muted);font-size:10px;line-height:1.9}
+.karya-main .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 25px}
+.karya-main .filter{border-radius:999px;min-height:38px;padding:0 13px;border:1px solid rgba(130,100,73,.27);background:rgba(255,250,241,.22);color:var(--muted);cursor:pointer;font:500 8px/1.4 var(--mono);letter-spacing:.055em;transition:background 180ms ease,color 180ms ease,border-color 180ms ease}
+.karya-main .filter[aria-pressed=true],.karya-main .filter:hover{border-color:rgba(146,90,66,.52);background:rgba(146,90,66,.09);color:var(--accent-dark)}
+.karya-main .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding-bottom:clamp(48px,7vh,76px)}
+.karya-main .work-card{position:relative;isolation:isolate;overflow:hidden;display:flex;min-width:0;min-height:302px;flex-direction:column;padding:22px;border:1px solid rgba(130,100,73,.22);border-radius:24px;background:radial-gradient(ellipse 120% 82% at 100% 0%,rgba(255,255,255,.72),transparent 55%),linear-gradient(145deg,rgba(255,252,244,.88),rgba(231,220,202,.58));box-shadow:0 12px 32px rgba(68,50,33,.055),inset 0 1px 0 rgba(255,255,255,.72);transition:border-color 260ms ease,transform 260ms cubic-bezier(.2,.75,.25,1),box-shadow 260ms ease}
+.karya-main .work-card::before{content:"";position:absolute;z-index:-1;inset:1px;border:1px solid rgba(255,255,255,.56);border-radius:23px;pointer-events:none}
+.karya-main .work-card::after{content:"";position:absolute;top:0;right:24px;width:54px;height:2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,rgba(153,112,77,.52),transparent);opacity:.64;pointer-events:none;transition:width 260ms ease,opacity 260ms ease}
+.karya-main .work-card:hover{transform:translateY(-5px);border-color:rgba(146,90,66,.42);box-shadow:0 22px 42px rgba(68,50,33,.105),inset 0 1px 0 rgba(255,255,255,.86)}
+.karya-main .work-card:hover::after{width:86px;opacity:1}
+.karya-main .work-card[hidden]{display:none}
+.karya-main .card-top{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.karya-main .mark{display:grid;width:46px;height:46px;flex:0 0 46px;place-items:center;border:1px solid rgba(143,112,75,.23);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(224,209,186,.36));color:var(--accent);font:500 19px/1 var(--display);box-shadow:0 5px 14px rgba(83,61,41,.055),inset 0 1px 0 rgba(255,255,255,.8)}
+.karya-main .mark img{width:28px;height:28px;border-radius:50%;object-fit:contain}
+.karya-main .status{margin-top:21px;color:var(--muted-light);font:500 7px/1.5 var(--mono);letter-spacing:.1em}
+.karya-main .work-card h3{margin:7px 0 9px;color:var(--ink);font:500 clamp(1.8rem,2.2vw,2.15rem)/1.05 var(--display);letter-spacing:-.02em}
+.karya-main .work-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.9}
+.karya-main .card-actions{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
+.karya-main .detail,.karya-main .card-link{display:inline-flex;min-height:40px;align-items:center;gap:9px;padding:0 14px;border:1px solid rgba(146,90,66,.27);border-radius:12px;background:rgba(255,250,241,.32);color:var(--accent);cursor:pointer;font:600 7px/1.4 var(--mono);letter-spacing:.05em;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,transform 180ms ease}
+.karya-main .detail:hover,.karya-main .card-link:hover{transform:translateY(-1px);border-color:var(--accent);background:var(--accent);color:#fff9f1}
+.karya-main .note{margin:0 0 45px;padding:19px 21px;border-left:2px solid var(--brass);background:rgba(208,187,159,.2);color:var(--muted);font-size:10px;line-height:1.95}
+.karya-main .footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 32px;border-top:1px solid rgba(130,100,73,.25);color:var(--muted-light);font:500 7px/1.7 var(--mono);letter-spacing:.09em}
+.karya-main .footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.karya-main .footer-brand img{width:29px;height:29px;border-radius:50%;object-fit:cover}
+.karya-main .footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.karya-main .footer-links a{transition:color 160ms ease}
+.karya-main .footer-links a:hover{color:var(--accent)}
+.dialog{width:min(560px,calc(100% - 28px));max-width:560px;padding:0;border:1px solid rgba(130,100,73,.3);border-radius:24px;background:#f0e7d9;color:var(--ink);box-shadow:0 28px 90px rgba(35,26,18,.24);overflow:hidden}
+.dialog::backdrop{background:rgba(44,34,24,.46);backdrop-filter:blur(5px)}
+.dialog-inner{padding:30px}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.dialog-close{width:40px;height:40px;border:1px solid rgba(130,100,73,.24);border-radius:12px;background:rgba(255,255,255,.22);color:var(--ink);cursor:pointer;font-size:18px}
+.dialog-close:hover{border-color:var(--accent);color:var(--accent)}
+.dialog h2{margin:26px 0 12px;color:var(--ink);font:500 42px/1 var(--display)}
+.dialog p{color:var(--muted);font-size:12px;line-height:1.95}
+@media(max-width:1080px) and (min-width:851px){.karya-main .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.karya-main{grid-column:1;grid-row:1;width:100%;height:100dvh}.karya-main .wrap{width:calc(100% - 44px)}.karya-main .hero{padding:42px 0}.karya-main .featured{grid-template-columns:1fr;padding:26px;margin-bottom:54px}.karya-main .featured-cta{justify-self:start}.karya-main .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.karya-main .catalog-head{align-items:flex-start;flex-direction:column;gap:11px}}
+@media(max-width:620px){.karya-main .wrap{width:calc(100% - 34px)}.karya-topline{min-height:50px}.karya-main .hero{padding:34px 0}.karya-main .hero h1{font-size:clamp(3.2rem,13.5vw,4.8rem)}karya-main .actions{flex-direction:column;align-items:stretch}.karya-main .button{width:100%;justify-content:space-between}.karya-main .featured{padding:22px 18px}.karya-main .featured h2{font-size:2.6rem}.karya-main .featured-cta{width:100%;justify-content:space-between}.karya-main .catalog-head h2{font-size:2.8rem}.karya-main .catalog{grid-template-columns:1fr;gap:11px;padding-bottom:54px}.karya-main .work-card{min-height:280px;padding:20px}.karya-main .filter{flex:1 1 calc(50% - 8px);min-height:42px}.karya-main .footer{align-items:flex-start;flex-direction:column}.dialog-inner{padding:23px}}
+@media(prefers-reduced-motion:reduce){.karya-main .button,.karya-main .work-card,.karya-main .filter,.karya-main .detail,.karya-main .card-link{transition:none}.karya-main .button:hover,.karya-main .work-card:hover{transform:none}}
