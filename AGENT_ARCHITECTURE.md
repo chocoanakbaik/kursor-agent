@@ -2,7 +2,7 @@
 
 ## Coordinate contract
 
-The agent reads screen resolution, available screen size, viewport dimensions, visual viewport scale, device pixel ratio, document size, and scroll offsets independently. Playwright mouse coordinates are main-frame CSS pixels relative to the viewport, not physical screen pixels and not document coordinates.
+The agent reads browser-reported screen and available-screen dimensions in CSS pixels, viewport dimensions, visual viewport scale, device pixel ratio, document size, and scroll offsets independently. A device-pixel estimate is derived from screen CSS pixels multiplied by DPR; it is approximate and is not treated as a guaranteed hardware resolution. Playwright mouse coordinates are main-frame CSS pixels relative to the viewport, not physical screen pixels and not document coordinates.
 
 Every action uses a fresh viewport measurement. Pointer destinations are clamped to the visible viewport. Element bounding boxes are read again after scrolling or navigation instead of reusing stale coordinates.
 
