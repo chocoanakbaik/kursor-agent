@@ -32,9 +32,18 @@ try {
   ];
 
   for (const [path, expected] of routes) {
-    await page.goto(new URL(path, baseUrl).href, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto(new URL(path, baseUrl).href, {
+      waitUntil: "domcontentloaded",
+      timeout: 30000
+    });
     const bodyText = await page.locator("body").innerText();
-    assert.match(bodyText, expected, "Expected content at " + path);
+    if (!response || !response.ok() || !expected.test(bodyText)) {
+      throw new Error(
+        "Route check failed at " + path +
+        " (HTTP " + (response?.status() ?? "no response") +
+        ", URL " + page.url() + "). Body: " + bodyText.slice(0, 320)
+      );
+    }
     results.push("route loaded: " + path);
   }
 
