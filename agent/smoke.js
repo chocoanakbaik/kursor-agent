@@ -22,26 +22,28 @@ try {
   await page.waitForURL("**/insight/", { timeout: 12000 });
   await page.waitForLoadState("domcontentloaded");
   assert.match(page.url(), /\/insight\/?$/);
+  assert.match(await page.title(), /TCS Insight/i);
   results.push("sidebar full-route navigation to TCS Insight verified");
 
   const routes = [
-    ["/about/the-choco-studios/", /The Choco Studios/i],
-    ["/about/hasby-prasetya-saprudin/", /Hasby|Founder/i],
-    ["/karya/", /Karya|Work|Product/i],
-    ["/bergabung/", /Bergabung|Contribution|Kontribusi/i]
+    ["/about/the-choco-studios/", /About The Choco Studios/i],
+    ["/about/hasby-prasetya-saprudin/", /Hasby Prasetya Saprudin/i],
+    ["/karya/", /Karya TCS/i],
+    ["/bergabung/", /Bergabung.*Berkontribusi/i]
   ];
 
-  for (const [path, expected] of routes) {
+  for (const [path, expectedTitle] of routes) {
     const response = await page.goto(new URL(path, baseUrl).href, {
       waitUntil: "domcontentloaded",
       timeout: 30000
     });
+    const title = await page.title();
     const bodyText = await page.locator("body").innerText();
-    if (!response || !response.ok() || !expected.test(bodyText)) {
+    if (!response || !response.ok() || !expectedTitle.test(title)) {
       throw new Error(
         "Route check failed at " + path +
         " (HTTP " + (response?.status() ?? "no response") +
-        ", URL " + page.url() + "). Body: " + bodyText.slice(0, 320)
+        ", URL " + page.url() + ", title " + title + "). Body: " + bodyText.slice(0, 320)
       );
     }
     results.push("route loaded: " + path);
