@@ -51,7 +51,7 @@ function renderState(state) {
   $("#page-url").textContent = state.url || "—";
   $("#page-url").href = state.url || "#";
   $("#metrics").replaceChildren(
-    metric("Layar", state.screen.width + " × " + state.screen.height),
+    metric("Layar", state.screen.width + " × " + state.screen.height + " CSS · DPR " + state.viewport.dpr),
     metric("Viewport", state.viewport.width + " × " + state.viewport.height),
     metric("Dokumen", state.document.width + " × " + state.document.height),
     metric("Posisi pointer", state.pointer.x + ", " + state.pointer.y)
