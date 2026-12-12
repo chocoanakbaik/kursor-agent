@@ -1,0 +1,44 @@
+name: Kursor Agent CI
+
+on:
+  push:
+    branches:
+      - feat/kursor-agent-core
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build website and control console
+        run: npm run build
+
+      - name: Start local website and run browser smoke tests
+        shell: bash
+        run: |
+          npm run dev > /tmp/kursor-vite.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:5173/ > /dev/null
+          npm run agent:smoke

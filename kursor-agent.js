@@ -2,7 +2,7 @@ const API = "http://127.0.0.1:4174";
 const $ = (selector) => document.querySelector(selector);
 const controls = [
   "#stop-session", "#move-pointer", "#click-coordinate", "#click-target",
-  "#scroll-down", "#scroll-up", "#refresh-state", "#capture-screen", "#drag-pointer"
+  "#scroll-down", "#scroll-up", "#refresh-state", "#capture-screen", "#drag-pointer", "#select-area"
 ];
 
 function log(message, type = "info") {
@@ -56,7 +56,6 @@ function renderState(state) {
     metric("Dokumen", state.document.width + " × " + state.document.height),
     metric("Posisi pointer", state.pointer.x + ", " + state.pointer.y)
   );
-
   const list = $("#target-list");
   list.replaceChildren();
   const targets = state.interactiveElements || [];
@@ -67,7 +66,6 @@ function renderState(state) {
     list.append(empty);
     return;
   }
-
   targets.forEach((target) => {
     const button = document.createElement("button");
     button.className = "target-item";
@@ -78,7 +76,7 @@ function renderState(state) {
     button.append(name, meta);
     button.addEventListener("click", async () => {
       $("#target-name").value = target.label;
-      $("#target-role").value = target.role === "button" ? "button" : "link";
+      $("#target-role").value = target.role;
       try {
         const result = await request("/api/target/click", { role: target.role, name: target.label });
         renderState(result.state);
@@ -101,6 +99,7 @@ async function runAction(path, body, label) {
   try {
     const result = await request(path, body);
     if (result.state) renderState(result.state);
+    else if (result.candidates) log("Area cocok dengan " + result.candidates.length + " elemen.", "success");
     else await refresh();
     log(label, "success");
     return result;
@@ -173,6 +172,17 @@ $("#drag-pointer").addEventListener("click", () => runAction(
     autoScroll: true
   },
   "Drag pointer selesai."
+));
+
+$("#select-area").addEventListener("click", () => runAction(
+  "/api/select",
+  {
+    from: { x: Number($("#drag-from-x").value), y: Number($("#drag-from-y").value) },
+    to: { x: Number($("#drag-to-x").value), y: Number($("#drag-to-y").value) },
+    mode: $("#selection-mode").value,
+    autoScroll: true
+  },
+  "Hit testing area seleksi selesai."
 ));
 
 $("#refresh-state").addEventListener("click", async () => {

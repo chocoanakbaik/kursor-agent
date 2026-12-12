@@ -43,13 +43,11 @@ export class BrowserAgent {
     const targetUrl = normalizeHttpUrl(url || process.env.KURSOR_TARGET_URL || "http://127.0.0.1:5173/");
     const width = clamp(Math.round(Number(viewport?.width) || 1440), 800, 3840);
     const height = clamp(Math.round(Number(viewport?.height) || 900), 600, 2160);
-
     this.browser = await chromium.launch({ headless: process.env.KURSOR_HEADLESS === "1" });
     this.context = await this.browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     this.context.on("page", (page) => this.attachPage(page));
     this.page = await this.context.newPage();
     this.attachPage(this.page);
-
     await this.page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
     await this.page.waitForLoadState("networkidle", { timeout: 2500 }).catch(() => {});
     const dimensions = await this.page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
@@ -101,26 +99,41 @@ export class BrowserAgent {
       const scrollContainers = [...document.querySelectorAll("*")]
         .filter((element) => {
           const style = getComputedStyle(element);
-          return /(auto|scroll|overlay)/.test(style.overflowY) &&
-            element.scrollHeight > element.clientHeight + 2 &&
-            element.clientHeight > 0 && isVisible(element);
+          const vertical = /(auto|scroll|overlay)/.test(style.overflowY) &&
+            element.scrollHeight > element.clientHeight + 2;
+          const horizontal = /(auto|scroll|overlay)/.test(style.overflowX) &&
+            element.scrollWidth > element.clientWidth + 2;
+          return (vertical || horizontal) && isVisible(element);
         })
         .slice(0, 40)
         .map((element, index) => ({
           index, tag: element.tagName.toLowerCase(), id: element.id || null,
           className: typeof element.className === "string" ? element.className.slice(0, 100) : "",
-          scrollTop: Math.round(element.scrollTop), scrollHeight: element.scrollHeight,
-          clientHeight: element.clientHeight, rect: rectOf(element)
+          scrollTop: Math.round(element.scrollTop), scrollLeft: Math.round(element.scrollLeft),
+          scrollHeight: element.scrollHeight, scrollWidth: element.scrollWidth,
+          clientHeight: element.clientHeight, clientWidth: element.clientWidth,
+          rect: rectOf(element)
         }));
       const interactiveElements = [...document.querySelectorAll(
         'a[href],button,input:not([type="hidden"]),textarea,select,[role="button"],[role="link"]'
       )].filter(isVisible).slice(0, 100).map((element) => {
         const tag = element.tagName.toLowerCase();
-        const role = element.getAttribute("role") ||
-          (tag === "a" ? "link" : tag === "button" ? "button" :
-            ["input", "textarea", "select"].includes(tag) ? "input" : tag);
-        return { role, tag, label: textOf(element), href: element.getAttribute("href"),
-          type: element.getAttribute("type"), rect: rectOf(element) };
+        const type = (element.getAttribute("type") || "").toLowerCase();
+        let role = element.getAttribute("role");
+        if (!role) {
+          if (tag === "a") role = "link";
+          else if (tag === "button") role = "button";
+          else if (tag === "select") role = "combobox";
+          else if (tag === "textarea") role = "textbox";
+          else if (tag === "input") {
+            if (type === "checkbox") role = "checkbox";
+            else if (type === "radio") role = "radio";
+            else if (type === "search") role = "searchbox";
+            else if (["button", "submit", "reset", "image"].includes(type)) role = "button";
+            else role = "textbox";
+          } else role = tag;
+        }
+        return { role, tag, label: textOf(element), href: element.getAttribute("href"), type, rect: rectOf(element) };
       });
       return {
         url: location.href, title: document.title, language: document.documentElement.lang || null,
@@ -192,7 +205,7 @@ export class BrowserAgent {
     }));
   }
 
-  async waitForTransition(before, timeoutMs = 4500) {
+  async waitForTransition(before, timeoutMs = 2800) {
     const started = Date.now();
     while (Date.now() - started < timeoutMs) {
       const page = this.page && !this.page.isClosed() ? this.page : null;
@@ -265,9 +278,15 @@ export class BrowserAgent {
     await this.scrollTargetIntoView(locator);
     const box = await locator.boundingBox();
     if (!box) throw new Error("The target has no visible bounding box.");
+    const viewport = await this.requirePage().evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    const left = Math.max(0, box.x);
+    const top = Math.max(0, box.y);
+    const right = Math.min(viewport.width, box.x + box.width);
+    const bottom = Math.min(viewport.height, box.y + box.height);
+    if (right <= left || bottom <= top) throw new Error("Target is still outside the visible viewport after scrolling.");
     const beforePage = this.requirePage();
     const before = { page: beforePage, snapshot: await this.transitionSnapshot(beforePage) };
-    await this.movePointer(box.x + box.width / 2, box.y + box.height / 2);
+    await this.movePointer((left + right) / 2, (top + bottom) / 2);
     await beforePage.mouse.down();
     await sleep(65);
     await beforePage.mouse.up();
@@ -303,6 +322,28 @@ export class BrowserAgent {
     return { action: "scroll", state: await this.inspect() };
   }
 
+  async scrollBoundsAt(x, y) {
+    return this.requirePage().evaluate(({ x, y }) => {
+      let element = document.elementFromPoint(x, y);
+      while (element && element !== document.body && element !== document.documentElement) {
+        const style = getComputedStyle(element);
+        const canY = /(auto|scroll|overlay)/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 2;
+        const canX = /(auto|scroll|overlay)/.test(style.overflowX) && element.scrollWidth > element.clientWidth + 2;
+        if (canY || canX) {
+          const rect = element.getBoundingClientRect();
+          return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left, canY, canX };
+        }
+        element = element.parentElement;
+      }
+      const root = document.scrollingElement || document.documentElement;
+      return {
+        top: 0, right: innerWidth, bottom: innerHeight, left: 0,
+        canY: root.scrollHeight > root.clientHeight + 2,
+        canX: root.scrollWidth > root.clientWidth + 2
+      };
+    }, { x, y });
+  }
+
   async drag({ from, to, autoScroll = true, durationMs = 700 } = {}) {
     if (!from || !to) throw new Error("Drag requires from:{x,y} and to:{x,y}.");
     const page = this.requirePage();
@@ -325,17 +366,55 @@ export class BrowserAgent {
       const y = origin.y + (destination.y - origin.y) * eased;
       await page.mouse.move(x, y);
       this.pointer = { x: Math.round(x), y: Math.round(y) };
-      if (autoScroll && (y < edge || y > viewport.height - edge)) {
-        const intensity = y < edge
-          ? -Math.max(45, (edge - y) * 2.2)
-          : Math.max(45, (y - (viewport.height - edge)) * 2.2);
-        await page.mouse.wheel(0, intensity);
+
+      if (autoScroll && index % 3 === 0) {
+        const bounds = await this.scrollBoundsAt(x, y);
+        const top = Math.max(0, bounds.top);
+        const bottom = Math.min(viewport.height, bounds.bottom);
+        if (bounds.canY && y < top + edge) {
+          await page.mouse.wheel(0, -Math.max(45, (top + edge - y) * 2.2));
+        } else if (bounds.canY && y > bottom - edge) {
+          await page.mouse.wheel(0, Math.max(45, (y - (bottom - edge)) * 2.2));
+        }
       }
       await sleep(Math.max(8, durationMs / steps));
     }
     await page.mouse.up();
     await sleep(100);
     return { action: "drag", from: origin, to: destination, state: await this.inspect() };
+  }
+
+  async selectRectangle({ from, to, mode = "intersect", autoScroll = true } = {}) {
+    if (!["intersect", "contain"].includes(mode)) throw new Error("Selection mode must be intersect or contain.");
+    await this.drag({ from, to, autoScroll });
+    const bounds = {
+      left: Math.min(Number(from.x), Number(to.x)),
+      top: Math.min(Number(from.y), Number(to.y)),
+      right: Math.max(Number(from.x), Number(to.x)),
+      bottom: Math.max(Number(from.y), Number(to.y))
+    };
+    const candidates = await this.requirePage().evaluate(({ bounds, mode }) => {
+      const selector = "a[href],button,input,textarea,select,[role],img,article,section,li";
+      return [...document.querySelectorAll(selector)].filter((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        if (!rect.width || !rect.height || style.display === "none" || style.visibility === "hidden") return false;
+        if (mode === "contain") {
+          return rect.left >= bounds.left && rect.top >= bounds.top &&
+            rect.right <= bounds.right && rect.bottom <= bounds.bottom;
+        }
+        return rect.left < bounds.right && rect.right > bounds.left &&
+          rect.top < bounds.bottom && rect.bottom > bounds.top;
+      }).slice(0, 100).map((element) => ({
+        tag: element.tagName.toLowerCase(),
+        label: (element.getAttribute("aria-label") || element.innerText || "").replace(/\s+/g, " ").trim().slice(0, 100),
+        rect: (() => {
+          const rect = element.getBoundingClientRect();
+          return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width), height: Math.round(rect.height) };
+        })()
+      }));
+    }, { bounds, mode });
+    return { action: "select-rectangle", bounds, mode, candidates, state: await this.inspect() };
   }
 
   async navigate({ url } = {}) {

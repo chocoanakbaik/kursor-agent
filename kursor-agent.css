@@ -73,6 +73,7 @@ button { min-height: 40px; border: 1px solid #171717; padding: 0 14px; font-size
 .target-item span { overflow-wrap: anywhere; color: #827d72; font: 9px/1.5 "IBM Plex Mono", monospace; }
 .bottom-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-top: 16px; }
 #browser-screenshot { display: block; width: 100%; height: auto; border: 1px solid #ded8cb; }
+#browser-screenshot[hidden] { display: none; }
 #action-log { display: grid; gap: 8px; max-height: 280px; overflow: auto; margin: 0; padding-left: 22px; }
 #action-log li { padding: 2px 0; color: #6b665d; font: 10px/1.6 "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
 #action-log li.success { color: #456d24; }

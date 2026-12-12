@@ -18,15 +18,17 @@ Every action uses a fresh viewport measurement. Pointer destinations are clamped
 
 ## Scrolling
 
-Wheel input is sent through page.mouse.wheel at the current pointer location. This allows the browser to route the input to the scrollable element under the pointer, including nested panels. The agent reports document scrolling and separately enumerates scrollable elements.
+Wheel input is sent through page.mouse.wheel at the pointer location. The browser routes the input to the scrollable element under the pointer, including nested panels. During a drag, the agent checks the scrollable ancestor under the pointer and can send wheel input when the pointer approaches that container's edge.
 
-A target click first checks the target's bounding box and its nearest scrollable ancestor. If the target is below or above the visible part of that ancestor, the agent scrolls that ancestor with wheel input and measures the target again.
+A target click checks the target's bounding box and nearest scrollable ancestor. If the target is outside the visible portion of that ancestor, the agent scrolls the ancestor with wheel input and measures the target again.
 
 ## Drag, selection, and resize
 
-The drag primitive performs pointer movement, mouse down, interpolated pointer movement, and mouse up. Auto-scroll can send wheel input while the drag is active near a viewport edge.
+The drag primitive performs pointer movement, mouse down, interpolated pointer movement, and mouse up. Auto-scroll can send wheel input while the drag is active near a scroll-container edge.
 
-A browser cannot impose a universal selection-box policy on every website. Whether partial intersection or full containment selects an object is owned by the target application's selection implementation. Likewise, a resize operation is a drag directed at an application's real resize handle. Kursor Agent supplies the pointer gesture; it does not invent selection handles or draw a decorative selection rectangle over the TCS website.
+The selection-area action performs a real drag gesture, normalizes the rectangle coordinates, and reports matching visible elements using either intersection or full containment. It does not draw a fake blue overlay or claim that the target application has selected those elements. The target application's own selection handler remains authoritative.
+
+A resize operation is a drag directed at an application's real resize handle. Kursor Agent supplies the pointer gesture; it does not invent resize handles.
 
 ## Navigation and context refresh
 

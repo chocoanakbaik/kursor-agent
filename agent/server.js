@@ -81,6 +81,7 @@ const server = createServer(async (request, response) => {
       case "/api/target/click": result = await agent.clickTarget(body); break;
       case "/api/scroll": result = await agent.scroll(body); break;
       case "/api/drag": result = await agent.drag(body); break;
+      case "/api/select": result = await agent.selectRectangle(body); break;
       case "/api/navigate": result = await agent.navigate(body); break;
       default:
         send(response, 404, { error: "Route not found." });
