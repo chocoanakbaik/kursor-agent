@@ -1,29 +1,42 @@
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { BrowserAgent } from "./engine.js";
 
+process.env.KURSOR_HEADLESS = "1";
 const baseUrl = process.env.KURSOR_TARGET_URL || "http://127.0.0.1:5173/";
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+const agent = new BrowserAgent();
 const results = [];
 
 try {
-  await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
-  assert.match(await page.title(), /The Choco Studios/i);
-  results.push("official homepage loaded");
+  let state = await agent.start({
+    url: baseUrl,
+    viewport: { width: 1366, height: 768 }
+  });
+  assert.match(state.title, /The Choco Studios/i);
+  assert.equal(state.viewport.width, 1366);
+  results.push("TCS official homepage loaded in a measured viewport");
 
-  await page.getByRole("link", { name: "Studio", exact: true }).click();
-  await page.waitForFunction(() =>
-    location.hash === "#studio" &&
-    document.querySelector("#home > [data-panel].is-active")?.dataset.panel === "studio"
-  );
-  results.push("sidebar SPA panel navigation verified");
+  const sidebarPanels = [
+    ["home", "Home"],
+    ["studio", "Studio"],
+    ["services", "Services"],
+    ["work", "Work"],
+    ["ecosystem", "Ecosystem"],
+    ["founder-profile", "Founder"],
+    ["principles", "Principles"],
+    ["footer", "Contact"]
+  ];
 
-  await page.getByRole("link", { name: "TCS Insight", exact: true }).click();
-  await page.waitForURL("**/insight/", { timeout: 12000 });
-  await page.waitForLoadState("domcontentloaded");
-  assert.match(page.url(), /\/insight\/?$/);
-  assert.match(await page.title(), /TCS Insight/i);
-  results.push("sidebar full-route navigation to TCS Insight verified");
+  for (const [panelId, label] of sidebarPanels) {
+    const result = await agent.clickTarget({ role: "link", name: label });
+    state = result.state;
+    assert.equal(state.activePanel, panelId, "Sidebar should activate " + panelId);
+    results.push("sidebar panel activated: " + panelId);
+  }
+
+  state = (await agent.clickTarget({ role: "link", name: "TCS Insight" })).state;
+  assert.match(state.url, /\/insight\/?$/);
+  assert.match(state.title, /TCS Insight/i);
+  results.push("sidebar navigation opened the separate TCS Insight route");
 
   const routes = [
     ["/about/the-choco-studios/", /About The Choco Studios/i],
@@ -33,49 +46,36 @@ try {
   ];
 
   for (const [path, expectedTitle] of routes) {
-    const response = await page.goto(new URL(path, baseUrl).href, {
-      waitUntil: "domcontentloaded",
-      timeout: 30000
-    });
-    const title = await page.title();
-    const bodyText = await page.locator("body").innerText();
-    if (!response || !response.ok() || !expectedTitle.test(title)) {
-      throw new Error(
-        "Route check failed at " + path +
-        " (HTTP " + (response?.status() ?? "no response") +
-        ", URL " + page.url() + ", title " + title + "). Body: " + bodyText.slice(0, 320)
-      );
-    }
-    results.push("route loaded: " + path);
+    state = (await agent.navigate({ url: new URL(path, baseUrl).href })).state;
+    assert.match(state.title, expectedTitle, "Expected the distinct page title at " + path);
+    results.push("separate route loaded: " + path);
   }
 
-  const before = await page.evaluate(() => ({
-    scrollY: window.scrollY,
-    scrollHeight: document.scrollingElement.scrollHeight,
-    clientHeight: document.scrollingElement.clientHeight
-  }));
-  await page.mouse.move(680, 600);
-  await page.mouse.wheel(0, 620);
-  await page.waitForTimeout(250);
-  const after = await page.evaluate(() => ({
-    scrollY: window.scrollY,
-    scrollHeight: document.scrollingElement.scrollHeight,
-    clientHeight: document.scrollingElement.clientHeight
-  }));
-  if (before.scrollHeight > before.clientHeight + 2) {
-    assert.ok(after.scrollY > before.scrollY, "Wheel input should move the scroll position.");
-    results.push("real wheel input changed document scroll position");
+  const beforeScroll = state.document.scrollY;
+  state = (await agent.scroll({ deltaY: 620, x: 680, y: 600 })).state;
+  if (state.document.canScrollY) {
+    assert.ok(state.document.scrollY > beforeScroll, "Wheel input should change document scroll position.");
+    results.push("wheel input changed the document scroll position");
   } else {
-    results.push("route has no document overflow; wheel input was dispatched");
+    results.push("wheel input dispatched on a route without document overflow");
   }
 
-  await page.mouse.move(240, 180);
-  results.push("viewport-relative pointer movement dispatched");
+  await agent.movePointer(240, 180);
+  results.push("viewport-relative pointer movement completed");
+
+  const selection = await agent.selectRectangle({
+    from: { x: 60, y: 140 },
+    to: { x: 900, y: 620 },
+    mode: "intersect",
+    autoScroll: true
+  });
+  assert.ok(Array.isArray(selection.candidates));
+  results.push("drag gesture and selection-area hit testing completed");
 
   process.stdout.write(JSON.stringify({ ok: true, checks: results }, null, 2) + "\n");
 } catch (error) {
   process.stderr.write("Kursor Agent smoke test failed: " + error.message + "\n");
   process.exitCode = 1;
 } finally {
-  await browser.close();
+  await agent.stop().catch(() => {});
 }
