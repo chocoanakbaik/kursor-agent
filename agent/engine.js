@@ -41,10 +41,24 @@ export class BrowserAgent {
   async start({ url, viewport } = {}) {
     if (this.running) return this.inspect();
     const targetUrl = normalizeHttpUrl(url || process.env.KURSOR_TARGET_URL || "http://127.0.0.1:5173/");
-    const width = clamp(Math.round(Number(viewport?.width) || 1440), 800, 3840);
-    const height = clamp(Math.round(Number(viewport?.height) || 900), 600, 2160);
-    this.browser = await chromium.launch({ headless: process.env.KURSOR_HEADLESS === "1" });
-    this.context = await this.browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const requestedWidth = Number(viewport?.width);
+    const requestedHeight = Number(viewport?.height);
+    const hasCustomViewport = Number.isFinite(requestedWidth) && requestedWidth > 0 &&
+      Number.isFinite(requestedHeight) && requestedHeight > 0;
+    const contextOptions = hasCustomViewport
+      ? {
+          viewport: {
+            width: clamp(Math.round(requestedWidth), 800, 3840),
+            height: clamp(Math.round(requestedHeight), 600, 2160)
+          },
+          deviceScaleFactor: 1
+        }
+      : { viewport: null };
+    this.browser = await chromium.launch({
+      headless: process.env.KURSOR_HEADLESS === "1",
+      args: process.env.KURSOR_HEADLESS === "1" ? [] : ["--start-maximized"]
+    });
+    this.context = await this.browser.newContext(contextOptions);
     this.context.on("page", (page) => this.attachPage(page));
     this.page = await this.context.newPage();
     this.attachPage(this.page);
@@ -145,7 +159,14 @@ export class BrowserAgent {
       });
       return {
         url: location.href, title: document.title, language: document.documentElement.lang || null,
-        screen: { width: screen.width, height: screen.height, availWidth: screen.availWidth, availHeight: screen.availHeight },
+        screen: {
+          width: screen.width,
+          height: screen.height,
+          availWidth: screen.availWidth,
+          availHeight: screen.availHeight,
+          estimatedDeviceWidth: Math.round(screen.width * devicePixelRatio),
+          estimatedDeviceHeight: Math.round(screen.height * devicePixelRatio)
+        },
         viewport: {
           width: innerWidth, height: innerHeight, dpr: devicePixelRatio,
           visualWidth: Math.round(visualViewport?.width || innerWidth),
