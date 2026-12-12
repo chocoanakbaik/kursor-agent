@@ -1,0 +1,467 @@
+{
+  "source": "TheChocoStudiosSub/The-Choco-Studios",
+  "ref": "redesign/official-site-finex-inspired",
+  "items": [
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "Gunci (Gantungan Kunci) 2.webp",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "Gunci (Gantungan Kunci) 3.webp",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "Gunci (Gantungan Kunci)1.webp",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "assets/logo saluran wa tcs amerika latin.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "assets/logo saluran wa tcs arabia.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "assets/logo saluran wa tcs global.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "assets/logo saluran wa tcs officials.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "assets/the-choco-studios-logo.png",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ecosystem/prism/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ecosystem/prism/prism-mark.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ecosystem/sheeblink/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ecosystem/tcs/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ecosystem/vornika/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fotoadmin/050948c7d4bf312a35d2e83a9908e912_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fotoadmin/10e0553086e9aed7fd061d208404b527_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fotoadmin/3ce3bebee3b4d1063722255d41a869bf_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fotoadmin/9e35d175de2f119523e7f96df06bdf33_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fotoadmin/foto profil.webp",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "google2b1bb63a6ed79711.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "google7ed4536b0e2a0d04.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logo brand sheeblink.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/choco-ai-help-center.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/choco-ai.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/chocobot-guardian.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/chocoscan.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/kasirkita.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/privacy-guardian.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "logos/tcs-umkm-stock-sales-tracker.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "proxy.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/about/hasby-prasetya-saprudin/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/about/the-choco-studios/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ads.txt",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/assets/community/whatsapp-amerika-latin.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/assets/community/whatsapp-arabia.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/assets/community/whatsapp-global.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/assets/community/whatsapp-officials.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/bergabung/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/eji-design/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/prism/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/prism/prism-logo.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/prism/prism-mark.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/sheeblink/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/tcs/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/ecosystem/vornika/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/fotoadmin/050948c7d4bf312a35d2e83a9908e912_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/fotoadmin/10e0553086e9aed7fd061d208404b527_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/fotoadmin/3ce3bebee3b4d1063722255d41a869bf_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/fotoadmin/9e35d175de2f119523e7f96df06bdf33_0.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/fotoadmin/foto profil.webp",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/google2b1bb63a6ed79711.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/google7ed4536b0e2a0d04.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/insight/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/jalan-kanan-normal.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/jalan-kiri-normal.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/karya/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/karya/tcs-karya.css",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/choco-ai-help-center.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/choco-ai.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/chocobot-guardian.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/chocoscan.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/kasirkita.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/privacy-guardian.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/stock-sales-tracker.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/logos/tcs-linkguard.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/products/tcs-linkguard/index.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/robots.txt",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/sheeblink-logo.jpg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/sitemap.xml",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-analytics.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-community-widget.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-home-redesign.css",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-language.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-mascot-reference.svg",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-mascot-walker.css",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-mascot-walker.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-paper-treatment.css",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-platform-telemetry.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-shell.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/tcs-site.css",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/the-choco-studios-logo.png",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "robots.txt",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "sitemap.xml",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/components/hero.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/main.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tcs-analytics.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tcs-community-widget.js",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "vercel.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "vite.config.js",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "imported": []
+}
