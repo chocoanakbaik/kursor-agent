@@ -655,6 +655,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "f785d593747186721bd27e7d030852e586ccabfe"
+    },
+    {
+      "path": "proxy.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7004a3244e97a7166572947d45739d49baa52b5a"
+    },
+    {
+      "path": "public/about/hasby-prasetya-saprudin/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9369d663e5c078eedc229110ae468f69e8fa2bf"
+    },
+    {
+      "path": "public/about/the-choco-studios/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6513989fea29f371ba22499b88817de4b73b9f77"
+    },
+    {
+      "path": "public/ads.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11e39b607fad2ba82cc5d77362ed5c3ac43e374e"
     }
   ]
 }
