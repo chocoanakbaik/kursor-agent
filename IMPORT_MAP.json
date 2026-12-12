@@ -799,6 +799,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "a44b47ac9dda500124f3fe36c52f32068f0f51d1"
+    },
+    {
+      "path": "public/jalan-kanan-normal.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b0d11cedff221a21554e58ed71f6fb61ed28d3c"
+    },
+    {
+      "path": "public/jalan-kiri-normal.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44292496bd58f1d9b88714cec0fcb133e4ac88b"
+    },
+    {
+      "path": "public/karya/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73b0e631b2c7d65610b46e9614f604b315ac8cd3"
+    },
+    {
+      "path": "public/karya/tcs-karya.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79325272ebec133d5474b0c620ff095a39de44e1"
     }
   ]
 }
