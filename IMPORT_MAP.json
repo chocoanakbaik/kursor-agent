@@ -847,6 +847,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "2e9d90cbfb8378397630fbd4499e4904fa6214d2"
+    },
+    {
+      "path": "public/logos/kasirkita.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "454e5d23dfe2bc7fa249c592f9b909ab43e648d7"
+    },
+    {
+      "path": "public/logos/privacy-guardian.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfcee09e9ac2f464416a6ffcb4ad03d23eba1052"
+    },
+    {
+      "path": "public/logos/stock-sales-tracker.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf66c63475e93d2037102924ad12bdb96ef1528f"
+    },
+    {
+      "path": "public/logos/tcs-linkguard.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63f08ac371456ec775617ed985b08bc19afd01af"
     }
   ]
 }
