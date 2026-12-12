@@ -991,6 +991,30 @@
       "mode": "100644",
       "type": "blob",
       "sha": "0141a6526ca91bf79888d5790fba5bc1b1bee80e"
+    },
+    {
+      "path": "tcs-analytics.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa9c72f305bf6b635aefbd067f0dae4b263fd65"
+    },
+    {
+      "path": "tcs-community-widget.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a570c9c27eadd77ceec0bdeafb7e1172830c176"
+    },
+    {
+      "path": "vercel.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b31b70e1b8ac46af2574debb8acbdb00cbd20de"
+    },
+    {
+      "path": "vite.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e35e2a1b1e9b3ef07185a3ef0788f19110f37ee"
     }
   ]
 }
